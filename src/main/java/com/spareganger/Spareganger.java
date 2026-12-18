@@ -1,0 +1,21 @@
+package com.spareganger;
+
+import com.mojang.logging.LogUtils;
+import com.spareganger.registry.ModCreativeTabs;
+import com.spareganger.registry.ModItems;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+
+@Mod(Spareganger.MOD_ID)
+public class Spareganger {
+    public static final String MOD_ID = "spareganger";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public Spareganger(IEventBus modEventBus) {
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.TABS.register(modEventBus);
+
+        LOGGER.info("Spareganger chargé : votre vie de secours est prête.");
+    }
+}
