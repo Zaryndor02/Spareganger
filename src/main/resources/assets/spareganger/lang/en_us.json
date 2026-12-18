@@ -1,4 +1,9 @@
 {
   "itemGroup.spareganger.main": "Spareganger",
-  "item.spareganger.spare_core": "Spare Core"
+  "item.spareganger.spare_core": "Spare Core",
+  "item.spareganger.neural_circuit": "Neural Circuit",
+  "item.spareganger.energy_crystal": "Energy Crystal",
+  "block.spareganger.shell_constructor": "Shell Constructor",
+  "block.spareganger.shell_storage": "Shell Storage",
+  "block.spareganger.spare_generator": "Spare Generator"
 }

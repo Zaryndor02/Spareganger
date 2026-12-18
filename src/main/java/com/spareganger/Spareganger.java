@@ -1,6 +1,7 @@
 package com.spareganger;
 
 import com.mojang.logging.LogUtils;
+import com.spareganger.registry.ModBlocks;
 import com.spareganger.registry.ModCreativeTabs;
 import com.spareganger.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
@@ -13,6 +14,7 @@ public class Spareganger {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Spareganger(IEventBus modEventBus) {
+        ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
 

@@ -1,4 +1,9 @@
 {
   "itemGroup.spareganger.main": "Spareganger",
-  "item.spareganger.spare_core": "Noyau de secours"
+  "item.spareganger.spare_core": "Noyau de secours",
+  "item.spareganger.neural_circuit": "Circuit neuronal",
+  "item.spareganger.energy_crystal": "Cristal d'énergie",
+  "block.spareganger.shell_constructor": "Constructeur de coquilles",
+  "block.spareganger.shell_storage": "Stockage de coquilles",
+  "block.spareganger.spare_generator": "Générateur de secours"
 }

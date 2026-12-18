@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "E": { "item": "spareganger:energy_crystal" },
+    "C": { "item": "spareganger:spare_core" },
+    "F": { "item": "minecraft:furnace" }
+  },
+  "pattern": [
+    "IEI",
+    "ECE",
+    "IFI"
+  ],
+  "result": { "count": 1, "id": "spareganger:spare_generator" }
+}

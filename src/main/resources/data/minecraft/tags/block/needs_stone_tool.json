@@ -1,0 +1,7 @@
+{
+  "values": [
+    "spareganger:shell_constructor",
+    "spareganger:shell_storage",
+    "spareganger:spare_generator"
+  ]
+}

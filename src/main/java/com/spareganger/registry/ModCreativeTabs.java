@@ -15,7 +15,14 @@ public final class ModCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + Spareganger.MOD_ID + ".main"))
                     .icon(() -> ModItems.SPARE_CORE.get().getDefaultInstance())
-                    .displayItems((parameters, output) -> output.accept(ModItems.SPARE_CORE.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.SPARE_CORE.get());
+                        output.accept(ModItems.NEURAL_CIRCUIT.get());
+                        output.accept(ModItems.ENERGY_CRYSTAL.get());
+                        output.accept(ModItems.SHELL_CONSTRUCTOR.get());
+                        output.accept(ModItems.SHELL_STORAGE.get());
+                        output.accept(ModItems.SPARE_GENERATOR.get());
+                    })
                     .build());
 
     private ModCreativeTabs() {
