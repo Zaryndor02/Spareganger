@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "spareganger:deepslate_doppelganger_ore",
+    "spareganger:diamond_companion"
+  ],
+  "step": "underground_ores"
+}

@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.spareganger.registry.ModBlocks;
 import com.spareganger.registry.ModCreativeTabs;
 import com.spareganger.registry.ModItems;
+import com.spareganger.worldgen.ModFeatures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
@@ -17,6 +18,7 @@ public class Spareganger {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModFeatures.FEATURES.register(modEventBus);
 
         LOGGER.info("Spareganger chargé : votre vie de secours est prête.");
     }

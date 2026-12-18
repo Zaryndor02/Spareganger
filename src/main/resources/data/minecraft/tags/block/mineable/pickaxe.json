@@ -1,7 +1,10 @@
 {
   "values": [
-    "spareganger:shell_constructor",
-    "spareganger:shell_storage",
-    "spareganger:spare_generator"
+    "spareganger:incubator",
+    "spareganger:clone_storage",
+    "spareganger:chamber",
+    "spareganger:spare_generator",
+    "spareganger:deepslate_doppelganger_ore",
+    "spareganger:doppelganger_block"
   ]
 }

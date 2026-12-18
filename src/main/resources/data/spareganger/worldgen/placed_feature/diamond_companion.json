@@ -1,0 +1,8 @@
+{
+  "feature": "spareganger:diamond_companion",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

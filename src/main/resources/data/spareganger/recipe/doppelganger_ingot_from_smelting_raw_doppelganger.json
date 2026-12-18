@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "doppelganger_ingot",
+  "ingredient": {
+    "item": "spareganger:raw_doppelganger"
+  },
+  "result": {
+    "id": "spareganger:doppelganger_ingot"
+  }
+}

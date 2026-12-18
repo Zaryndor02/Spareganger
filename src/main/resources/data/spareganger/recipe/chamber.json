@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    },
+    "C": {
+      "item": "spareganger:spare_core"
+    },
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "NCN",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:chamber"
+  }
+}

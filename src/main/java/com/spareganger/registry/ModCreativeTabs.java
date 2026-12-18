@@ -16,11 +16,20 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup." + Spareganger.MOD_ID + ".main"))
                     .icon(() -> ModItems.SPARE_CORE.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.SPARE_CORE.get());
+                        // Matériaux
+                        output.accept(ModItems.DEEPSLATE_DOPPELGANGER_ORE.get());
+                        output.accept(ModItems.RAW_DOPPELGANGER.get());
+                        output.accept(ModItems.DOPPELGANGER_INGOT.get());
+                        output.accept(ModItems.DOPPELGANGER_BLOCK.get());
+                        // Composants
+                        output.accept(ModItems.UNKNOWN_CIRCUIT.get());
                         output.accept(ModItems.NEURAL_CIRCUIT.get());
                         output.accept(ModItems.ENERGY_CRYSTAL.get());
-                        output.accept(ModItems.SHELL_CONSTRUCTOR.get());
-                        output.accept(ModItems.SHELL_STORAGE.get());
+                        output.accept(ModItems.SPARE_CORE.get());
+                        // Machines
+                        output.accept(ModItems.INCUBATOR.get());
+                        output.accept(ModItems.CLONE_STORAGE.get());
+                        output.accept(ModItems.CHAMBER.get());
                         output.accept(ModItems.SPARE_GENERATOR.get());
                     })
                     .build());

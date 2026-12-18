@@ -2,14 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": { "item": "minecraft:iron_nugget" },
-    "R": { "item": "minecraft:redstone" },
-    "Q": { "item": "minecraft:quartz" }
+    "U": {
+      "item": "spareganger:unknown_circuit"
+    }
   },
   "pattern": [
-    "NRN",
-    "RQR",
-    "NRN"
+    "UU",
+    "UU"
   ],
-  "result": { "count": 1, "id": "spareganger:neural_circuit" }
+  "result": {
+    "count": 1,
+    "id": "spareganger:neural_circuit"
+  }
 }

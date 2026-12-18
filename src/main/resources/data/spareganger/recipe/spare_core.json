@@ -2,14 +2,26 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "N": { "item": "spareganger:neural_circuit" },
-    "E": { "item": "minecraft:ender_pearl" }
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    }
   },
   "pattern": [
-    "INI",
-    "NEN",
-    "INI"
+    "IDI",
+    "DND",
+    "IEI"
   ],
-  "result": { "count": 1, "id": "spareganger:spare_core" }
+  "result": {
+    "count": 1,
+    "id": "spareganger:spare_core"
+  }
 }

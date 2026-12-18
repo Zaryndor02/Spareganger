@@ -7,10 +7,10 @@
         { "condition": "minecraft:survives_explosion" }
       ],
       "entries": [
-        { "type": "minecraft:item", "name": "spareganger:shell_constructor" }
+        { "type": "minecraft:item", "name": "spareganger:clone_storage" }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "spareganger:blocks/shell_constructor"
+  "random_sequence": "spareganger:blocks/clone_storage"
 }

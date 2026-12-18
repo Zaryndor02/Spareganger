@@ -7,10 +7,10 @@
         { "condition": "minecraft:survives_explosion" }
       ],
       "entries": [
-        { "type": "minecraft:item", "name": "spareganger:shell_storage" }
+        { "type": "minecraft:item", "name": "spareganger:incubator" }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "spareganger:blocks/shell_storage"
+  "random_sequence": "spareganger:blocks/incubator"
 }

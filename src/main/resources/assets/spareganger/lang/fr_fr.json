@@ -2,8 +2,14 @@
   "itemGroup.spareganger.main": "Spareganger",
   "item.spareganger.spare_core": "Noyau de secours",
   "item.spareganger.neural_circuit": "Circuit neuronal",
+  "item.spareganger.unknown_circuit": "Circuit inconnu",
   "item.spareganger.energy_crystal": "Cristal d'énergie",
-  "block.spareganger.shell_constructor": "Constructeur de coquilles",
-  "block.spareganger.shell_storage": "Stockage de coquilles",
-  "block.spareganger.spare_generator": "Générateur de secours"
+  "item.spareganger.raw_doppelganger": "Doppelganger brut",
+  "item.spareganger.doppelganger_ingot": "Lingot de doppelganger",
+  "block.spareganger.incubator": "Incubateur",
+  "block.spareganger.clone_storage": "Stockage de clones",
+  "block.spareganger.chamber": "Chambre",
+  "block.spareganger.spare_generator": "Générateur de secours",
+  "block.spareganger.deepslate_doppelganger_ore": "Minerai de doppelganger des abîmes",
+  "block.spareganger.doppelganger_block": "Bloc de doppelganger"
 }

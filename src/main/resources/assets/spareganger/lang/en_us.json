@@ -2,8 +2,14 @@
   "itemGroup.spareganger.main": "Spareganger",
   "item.spareganger.spare_core": "Spare Core",
   "item.spareganger.neural_circuit": "Neural Circuit",
+  "item.spareganger.unknown_circuit": "Unknown Circuit",
   "item.spareganger.energy_crystal": "Energy Crystal",
-  "block.spareganger.shell_constructor": "Shell Constructor",
-  "block.spareganger.shell_storage": "Shell Storage",
-  "block.spareganger.spare_generator": "Spare Generator"
+  "item.spareganger.raw_doppelganger": "Raw Doppelganger",
+  "item.spareganger.doppelganger_ingot": "Doppelganger Ingot",
+  "block.spareganger.incubator": "Incubator",
+  "block.spareganger.clone_storage": "Clone Storage",
+  "block.spareganger.chamber": "Chamber",
+  "block.spareganger.spare_generator": "Spare Generator",
+  "block.spareganger.deepslate_doppelganger_ore": "Deepslate Doppelganger Ore",
+  "block.spareganger.doppelganger_block": "Block of Doppelganger"
 }

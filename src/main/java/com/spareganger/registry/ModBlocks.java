@@ -1,7 +1,10 @@
 package com.spareganger.registry;
 
 import com.spareganger.Spareganger;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -11,17 +14,37 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Spareganger.MOD_ID);
 
-    /** Machine de fabrication : fabriquera les coquilles. */
-    public static final DeferredBlock<Block> SHELL_CONSTRUCTOR =
-            BLOCKS.registerSimpleBlock("shell_constructor", machine());
+    // --- Machines ---
 
-    /** Machine de stockage : conservera les coquilles inactives. */
-    public static final DeferredBlock<Block> SHELL_STORAGE =
-            BLOCKS.registerSimpleBlock("shell_storage", machine());
+    /** Machine de fabrication : le clone y est créé. */
+    public static final DeferredBlock<Block> INCUBATOR =
+            BLOCKS.registerSimpleBlock("incubator", machine());
 
-    /** Source d'énergie : alimentera les machines. */
+    /** Machine de stockage : conserve les clones inactifs. */
+    public static final DeferredBlock<Block> CLONE_STORAGE =
+            BLOCKS.registerSimpleBlock("clone_storage", machine());
+
+    /** Chambre : l'endroit où le joueur laisse son véritable corps. */
+    public static final DeferredBlock<Block> CHAMBER =
+            BLOCKS.registerSimpleBlock("chamber", machine());
+
+    /** Source d'énergie : alimente les machines. */
     public static final DeferredBlock<Block> SPARE_GENERATOR =
             BLOCKS.registerSimpleBlock("spare_generator", machine().lightLevel(state -> 7));
+
+    // --- Doppelganger ---
+
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_DOPPELGANGER_ORE =
+            BLOCKS.registerBlock("deepslate_doppelganger_ore",
+                    properties -> new DropExperienceBlock(UniformInt.of(3, 7), properties),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE));
+
+    public static final DeferredBlock<Block> DOPPELGANGER_BLOCK =
+            BLOCKS.registerSimpleBlock("doppelganger_block", BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops());
 
     private static BlockBehaviour.Properties machine() {
         return BlockBehaviour.Properties.of()

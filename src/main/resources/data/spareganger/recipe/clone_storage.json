@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "spareganger:spare_core"
+    }
+  },
+  "pattern": [
+    "DGD",
+    "GCG",
+    "DGD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:clone_storage"
+  }
+}

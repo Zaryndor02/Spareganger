@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "spareganger:spare_core"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    }
+  },
+  "pattern": [
+    "DID",
+    "ICI",
+    "DND"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:incubator"
+  }
+}

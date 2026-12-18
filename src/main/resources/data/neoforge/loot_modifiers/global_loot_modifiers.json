@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "entries": [
+    "spareganger:bonus_diamond",
+    "spareganger:bonus_gold",
+    "spareganger:bonus_iron",
+    "spareganger:bonus_coal",
+    "spareganger:bonus_emerald",
+    "spareganger:unknown_circuit_villages",
+    "spareganger:unknown_circuit_structures"
+  ]
+}
