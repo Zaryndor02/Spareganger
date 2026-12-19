@@ -13,6 +13,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EquipmentSlot;
 
@@ -25,6 +29,9 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
 
+
+    private static final ResourceLocation GEL_SPRITE =
+            ResourceLocation.fromNamespaceAndPath("spareganger", "block/biological_gel_still");
 
     private record Display(Object source, boolean building, DisplayPlayer player) {
     }
@@ -106,9 +113,38 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         quad(vc, pose, 0.6F, 0.9F, 1.0F, 0.12F, 2 / 16F, top, gz, 14 / 16F, top, gz,
                 14 / 16F, FLOOR_HEIGHT, gz, 2 / 16F, FLOOR_HEIGHT, gz);
         if (gel) {
-            box(vc, pose, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F, 0.2F, 1.0F, 0.4F, 0.45F);
+            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                    .apply(GEL_SPRITE);
+            VertexConsumer gelBuffer = buffer.getBuffer(GelRenderType.GEL);
+            texturedBox(gelBuffer, pose, sprite, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F);
         }
         poseStack.popPose();
+    }
+
+    private static void texturedBox(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sp,
+                                    float x0, float y0, float z0, float x1, float y1, float z1) {
+        tq(vc, pose, sp, 0, 1, 0, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
+        tq(vc, pose, sp, 0, -1, 0, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1);
+        tq(vc, pose, sp, 0, 0, -1, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0);
+        tq(vc, pose, sp, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
+        tq(vc, pose, sp, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
+        tq(vc, pose, sp, 1, 0, 0, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1);
+    }
+
+    private static void tq(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sp, float nx, float ny, float nz,
+                           float ax, float ay, float az, float bx, float by, float bz,
+                           float cx, float cy, float cz, float dx, float dy, float dz) {
+        float u0 = sp.getU0(), u1 = sp.getU1(), v0 = sp.getV0(), v1 = sp.getV1();
+        tv(vc, pose, ax, ay, az, u0, v1, nx, ny, nz);
+        tv(vc, pose, bx, by, bz, u0, v0, nx, ny, nz);
+        tv(vc, pose, cx, cy, cz, u1, v0, nx, ny, nz);
+        tv(vc, pose, dx, dy, dz, u1, v1, nx, ny, nz);
+    }
+
+    private static void tv(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v,
+                           float nx, float ny, float nz) {
+        vc.addVertex(pose, x, y, z).setColor(1.0F, 1.0F, 1.0F, 0.6F).setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, nx, ny, nz);
     }
 
     private static void box(VertexConsumer vc, PoseStack.Pose pose, float x0, float y0, float z0,
