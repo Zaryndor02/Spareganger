@@ -59,5 +59,7 @@
   "message.spareganger.pod_empty": "Cabine vide",
   "message.spareganger.pod_occupied": "Coquille de %s (%s objets)",
   "message.spareganger.pod_emptied": "Cabine vidée",
-  "tooltip.spareganger.dna_sample.test": "Test créatif : clic droit sur une cabine"
+  "tooltip.spareganger.dna_sample.test": "Test créatif : clic droit sur une cabine",
+  "message.spareganger.generator_status": "Générateur : %s / %s FE - %s cristaux en attente",
+  "message.spareganger.pod_energy": "Énergie : %s FE"
 }

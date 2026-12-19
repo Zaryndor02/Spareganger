@@ -189,5 +189,7 @@ public class PodBlock extends BaseEntityBlock {
                 : Component.translatable("message.spareganger.pod_occupied",
                 shell.owner().gameProfile().getName(), shell.itemCount());
         player.displayClientMessage(message, true);
+        player.displayClientMessage(Component.translatable("message.spareganger.pod_energy",
+                pod.getEnergy().getEnergyStored()), false);
     }
 }

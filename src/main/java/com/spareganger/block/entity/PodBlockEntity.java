@@ -1,6 +1,7 @@
 package com.spareganger.block.entity;
 
 import com.spareganger.Spareganger;
+import com.spareganger.energy.FeStorage;
 import com.spareganger.registry.ModBlockEntities;
 import com.spareganger.shell.ShellData;
 import net.minecraft.core.BlockPos;
@@ -23,11 +24,17 @@ import org.jetbrains.annotations.Nullable;
  * Commun à l'Incubateur, au Stockage de clones et à la Chambre.
  */
 public class PodBlockEntity extends BlockEntity {
+    /** Énergie reçue (FE) : l'Incubateur la consommera à l'étape 3c. */
+    private final FeStorage energy = new FeStorage(40000, 400);
     @Nullable
     private ShellData shell;
 
     public PodBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POD.get(), pos, state);
+    }
+
+    public FeStorage getEnergy() {
+        return energy;
     }
 
     @Nullable
@@ -66,6 +73,10 @@ public class PodBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        // Toujours écrire quelque chose : NeoForge ignore les paquets de mise à jour à NBT vide,
+        // et le client garderait alors l'ancien clone affiché.
+        tag.putBoolean("occupied", shell != null);
+        tag.putInt("energy", energy.getEnergyStored());
         if (shell != null) {
             ShellData.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), shell)
                     .resultOrPartial(error -> Spareganger.LOGGER.error("Impossible d'enregistrer la coquille : {}", error))
@@ -77,6 +88,7 @@ public class PodBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         shell = null;
+        energy.setEnergy(tag.getInt("energy"));
         if (tag.contains("shell")) {
             Tag encoded = tag.get("shell");
             ShellData.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), encoded)

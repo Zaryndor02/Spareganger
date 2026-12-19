@@ -25,6 +25,7 @@ public class Spareganger {
         ModFluidTypes.FLUID_TYPES.register(modEventBus);
         ModFluids.FLUIDS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        modEventBus.addListener(com.spareganger.energy.ModCapabilities::register);
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModDecor.init();
         ModCreativeTabs.TABS.register(modEventBus);

@@ -2,6 +2,7 @@ package com.spareganger.registry;
 
 import com.spareganger.Spareganger;
 import com.spareganger.block.PodBlock;
+import com.spareganger.block.SpareGeneratorBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -31,8 +32,8 @@ public final class ModBlocks {
             BLOCKS.registerBlock("chamber", PodBlock::new, machine().noOcclusion());
 
     /** Source d'énergie : alimente les machines. */
-    public static final DeferredBlock<Block> SPARE_GENERATOR =
-            BLOCKS.registerSimpleBlock("spare_generator", machine().lightLevel(state -> 7));
+    public static final DeferredBlock<SpareGeneratorBlock> SPARE_GENERATOR =
+            BLOCKS.registerBlock("spare_generator", SpareGeneratorBlock::new, machine().lightLevel(state -> 7));
 
     // --- Doppelganger ---
 
