@@ -145,8 +145,8 @@ public class PodBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
             Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
-        return level.isClientSide ? null
-                : createTickerHelper(type, com.spareganger.registry.ModBlockEntities.POD.get(), PodBlockEntity::serverTick);
+        return createTickerHelper(type, com.spareganger.registry.ModBlockEntities.POD.get(),
+                level.isClientSide ? PodBlockEntity::clientTick : PodBlockEntity::serverTick);
     }
 
     @Override

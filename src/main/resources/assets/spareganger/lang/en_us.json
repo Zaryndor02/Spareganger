@@ -60,7 +60,7 @@
   "message.spareganger.pod_occupied": "Shell of %s (%s items)",
   "message.spareganger.pod_emptied": "Pod emptied",
   "tooltip.spareganger.dna_sample.test": "Creative test: right-click a pod",
-  "message.spareganger.generator_status": "Generator: %s / %s FE - %s crystals queued",
+  "message.spareganger.generator_status": "Generator: %s / %s FE | Crystals loaded: %s",
   "message.spareganger.pod_energy": "Energy: %s FE",
   "message.spareganger.yes": "yes",
   "message.spareganger.no": "no",

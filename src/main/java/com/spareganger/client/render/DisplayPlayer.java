@@ -27,6 +27,19 @@ public class DisplayPlayer extends RemotePlayer {
         return true;
     }
 
+    /** Hologramme : le moteur de rendu des joueurs utilise alors sa version translucide. */
+    public boolean hologram;
+
+    @Override
+    public boolean isInvisible() {
+        return hologram;
+    }
+
+    @Override
+    public boolean isInvisibleTo(net.minecraft.world.entity.player.Player player) {
+        return false;
+    }
+
     /** -1 = clone complet ; sinon avancement 0..1 de la formation, partie par partie. */
     public float buildProgress = -1.0F;
 

@@ -107,11 +107,34 @@ public class PodBlockEntity extends BlockEntity {
             pod.gel = false;
             pod.progress = 0;
             pod.sync();
+            if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 30, 0.25, 0.8, 0.25, 0.03);
+            }
             pod.tryStore();
         } else if (pod.progress % 20 == 0) {
             pod.sync();
         } else {
             pod.setChanged();
+        }
+    }
+
+    /** Côté client : bulles de gel et étincelles de scan pendant l'incubation. */
+    public static void clientTick(Level level, BlockPos pos, BlockState state, PodBlockEntity pod) {
+        if (!pod.isIncubating() || !state.is(ModBlocks.INCUBATOR.get())) {
+            return;
+        }
+        var random = level.getRandom();
+        float f = (float) pod.progress / INCUBATION_TICKS;
+        if (random.nextInt(3) == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.BUBBLE_COLUMN_UP,
+                    pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.15 + random.nextDouble() * 0.6,
+                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0.0, 0.05, 0.0);
+        }
+        if (random.nextInt(6) == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                    pos.getX() + 0.25 + random.nextDouble() * 0.5, pos.getY() + 0.125 + f * 1.65,
+                    pos.getZ() + 0.25 + random.nextDouble() * 0.5, 0.0, 0.0, 0.0);
         }
     }
 
