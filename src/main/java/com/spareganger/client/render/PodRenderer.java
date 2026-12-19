@@ -58,6 +58,11 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         poseStack.popPose();
     }
 
+    /** La cabine fait 2 blocs de haut : le clone dépasse du bloc de la moitié basse. */
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(PodBlockEntity pod) {
+        return new net.minecraft.world.phys.AABB(pod.getBlockPos()).expandTowards(0, 1, 0);
+    }
+
     private static DisplayPlayer createPlayer(ShellData shell, ClientLevel level) {
         DisplayPlayer player = new DisplayPlayer(level, shell.owner().gameProfile());
         player.setItemSlot(EquipmentSlot.FEET, shell.stackAt(ShellData.BOOTS).copy());
