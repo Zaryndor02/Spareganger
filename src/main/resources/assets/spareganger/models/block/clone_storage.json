@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "spareganger:block/clone_storage_top",
-    "side": "spareganger:block/clone_storage_side",
-    "bottom": "spareganger:block/machine_bottom"
-  }
-}

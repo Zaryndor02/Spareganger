@@ -1,6 +1,8 @@
 package com.spareganger.client;
 
 import com.spareganger.Spareganger;
+import com.spareganger.client.render.PodRenderer;
+import com.spareganger.registry.ModBlockEntities;
 import com.spareganger.registry.ModFluidTypes;
 import com.spareganger.registry.ModFluids;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -10,6 +12,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -22,6 +25,11 @@ public final class ClientSetup {
             ItemBlockRenderTypes.setRenderLayer(ModFluids.BIOLOGICAL_GEL_SOURCE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(ModFluids.BIOLOGICAL_GEL_FLOWING.get(), RenderType.translucent());
         });
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.POD.get(), PodRenderer::new);
     }
 
     @SubscribeEvent

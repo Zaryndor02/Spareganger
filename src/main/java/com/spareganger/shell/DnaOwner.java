@@ -1,23 +1,21 @@
 package com.spareganger.shell;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.component.ResolvableProfile;
 
-import java.util.UUID;
+/**
+ * Identité du joueur dont l'ADN a été prélevé. Le profil complet (avec les textures de la peau)
+ * est conservé pour que le clone ait la bonne apparence, même hors ligne.
+ */
+public record DnaOwner(ResolvableProfile profile) {
+    public static final Codec<DnaOwner> CODEC = ResolvableProfile.CODEC.xmap(DnaOwner::new, DnaOwner::profile);
 
-/** Identité du joueur dont l'ADN a été prélevé (portée par l'échantillon d'ADN). */
-public record DnaOwner(UUID id, String name) {
-    public static final Codec<DnaOwner> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            UUIDUtil.CODEC.fieldOf("id").forGetter(DnaOwner::id),
-            Codec.STRING.fieldOf("name").forGetter(DnaOwner::name)
-    ).apply(instance, DnaOwner::new));
+    public static final StreamCodec<ByteBuf, DnaOwner> STREAM_CODEC =
+            ResolvableProfile.STREAM_CODEC.map(DnaOwner::new, DnaOwner::profile);
 
-    public static final StreamCodec<ByteBuf, DnaOwner> STREAM_CODEC = StreamCodec.composite(
-            UUIDUtil.STREAM_CODEC, DnaOwner::id,
-            ByteBufCodecs.STRING_UTF8, DnaOwner::name,
-            DnaOwner::new);
+    public String name() {
+        return profile.gameProfile().getName();
+    }
 }

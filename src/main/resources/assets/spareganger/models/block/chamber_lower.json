@@ -1,0 +1,11 @@
+{
+  "parent": "spareganger:block/pod_lower",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "metal": "spareganger:block/chamber_metal",
+    "glass": "spareganger:block/pod_glass",
+    "floor": "spareganger:block/pod_floor",
+    "ceiling": "spareganger:block/pod_ceiling",
+    "particle": "spareganger:block/chamber_metal"
+  }
+}

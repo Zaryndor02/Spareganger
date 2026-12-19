@@ -1,6 +1,7 @@
 package com.spareganger.registry;
 
 import com.spareganger.Spareganger;
+import com.spareganger.block.PodBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -18,16 +19,16 @@ public final class ModBlocks {
     // --- Machines ---
 
     /** Machine de fabrication : le clone y est créé. */
-    public static final DeferredBlock<Block> INCUBATOR =
-            BLOCKS.registerSimpleBlock("incubator", machine());
+    public static final DeferredBlock<PodBlock> INCUBATOR =
+            BLOCKS.registerBlock("incubator", PodBlock::new, machine().noOcclusion());
 
     /** Machine de stockage : conserve les clones inactifs. */
-    public static final DeferredBlock<Block> CLONE_STORAGE =
-            BLOCKS.registerSimpleBlock("clone_storage", machine());
+    public static final DeferredBlock<PodBlock> CLONE_STORAGE =
+            BLOCKS.registerBlock("clone_storage", PodBlock::new, machine().noOcclusion());
 
     /** Chambre : l'endroit où le joueur laisse son véritable corps. */
-    public static final DeferredBlock<Block> CHAMBER =
-            BLOCKS.registerSimpleBlock("chamber", machine());
+    public static final DeferredBlock<PodBlock> CHAMBER =
+            BLOCKS.registerBlock("chamber", PodBlock::new, machine().noOcclusion());
 
     /** Source d'énergie : alimente les machines. */
     public static final DeferredBlock<Block> SPARE_GENERATOR =

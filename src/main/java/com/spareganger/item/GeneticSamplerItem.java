@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.Level;
 
 /** Clic droit : prélève un échantillon de l'ADN de l'utilisateur (3 usages). */
@@ -32,7 +33,7 @@ public class GeneticSamplerItem extends DescribedItem {
         if (!level.isClientSide) {
             ItemStack sample = new ItemStack(ModItems.DNA_SAMPLE.get());
             sample.set(ModDataComponents.DNA_OWNER.get(),
-                    new DnaOwner(player.getUUID(), player.getGameProfile().getName()));
+                    new DnaOwner(new ResolvableProfile(player.getGameProfile())));
 
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             tool.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));

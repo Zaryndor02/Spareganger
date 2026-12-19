@@ -2,6 +2,7 @@ package com.spareganger;
 
 import com.mojang.logging.LogUtils;
 import com.spareganger.registry.ModBlocks;
+import com.spareganger.registry.ModBlockEntities;
 import com.spareganger.registry.ModCreativeTabs;
 import com.spareganger.registry.ModDataComponents;
 import com.spareganger.registry.ModDecor;
@@ -23,6 +24,7 @@ public class Spareganger {
         ModItems.ITEMS.register(modEventBus);
         ModFluidTypes.FLUID_TYPES.register(modEventBus);
         ModFluids.FLUIDS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModDecor.init();
         ModCreativeTabs.TABS.register(modEventBus);

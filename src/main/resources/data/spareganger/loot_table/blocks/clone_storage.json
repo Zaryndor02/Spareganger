@@ -4,10 +4,22 @@
     {
       "bonus_rolls": 0.0,
       "conditions": [
-        { "condition": "minecraft:survives_explosion" }
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "spareganger:clone_storage",
+          "properties": {
+            "half": "lower"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
       ],
       "entries": [
-        { "type": "minecraft:item", "name": "spareganger:clone_storage" }
+        {
+          "type": "minecraft:item",
+          "name": "spareganger:clone_storage"
+        }
       ],
       "rolls": 1.0
     }

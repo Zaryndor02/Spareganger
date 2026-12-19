@@ -1,7 +1,34 @@
 {
   "variants": {
-    "": {
-      "model": "spareganger:block/chamber"
+    "facing=north,half=lower": {
+      "model": "spareganger:block/chamber_lower"
+    },
+    "facing=north,half=upper": {
+      "model": "spareganger:block/chamber_upper"
+    },
+    "facing=east,half=lower": {
+      "model": "spareganger:block/chamber_lower",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "spareganger:block/chamber_upper",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "spareganger:block/chamber_lower",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "spareganger:block/chamber_upper",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "spareganger:block/chamber_lower",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "spareganger:block/chamber_upper",
+      "y": 270
     }
   }
 }

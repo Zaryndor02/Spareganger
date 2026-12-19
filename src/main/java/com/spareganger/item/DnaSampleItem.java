@@ -10,7 +10,7 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** Échantillon d'ADN : non empilable, consommé à chaque clonage (étape 3). */
+/** Échantillon d'ADN : non empilable, consommé à chaque clonage (Incubateur, étape 3c). */
 public class DnaSampleItem extends Item {
     public DnaSampleItem(Properties properties) {
         super(properties);
@@ -23,5 +23,8 @@ public class DnaSampleItem extends Item {
             tooltip.add(Component.translatable("tooltip.spareganger.dna_sample.owner", owner.name())
                     .withStyle(ChatFormatting.GRAY));
         }
+        // Temporaire (étape 3a) : en attendant l'Incubateur, test visuel en créatif.
+        tooltip.add(Component.translatable("tooltip.spareganger.dna_sample.test")
+                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 }

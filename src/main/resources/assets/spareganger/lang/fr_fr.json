@@ -55,5 +55,9 @@
   "tooltip.spareganger.shell_remote": "Détruira une coquille perdue. Pas encore fonctionnel.",
   "tooltip.spareganger.spirit_key": "Permettra de prendre le contrôle d'un clone d'un autre joueur. Pas encore fonctionnel.",
   "tooltip.spareganger.dna_sample.owner": "Propriétaire : %s",
-  "message.spareganger.dna_sampled": "Échantillon d'ADN prélevé"
+  "message.spareganger.dna_sampled": "Échantillon d'ADN prélevé",
+  "message.spareganger.pod_empty": "Cabine vide",
+  "message.spareganger.pod_occupied": "Coquille de %s (%s objets)",
+  "message.spareganger.pod_emptied": "Cabine vidée",
+  "tooltip.spareganger.dna_sample.test": "Test créatif : clic droit sur une cabine"
 }

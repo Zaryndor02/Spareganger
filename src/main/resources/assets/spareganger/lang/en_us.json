@@ -55,5 +55,9 @@
   "tooltip.spareganger.shell_remote": "Will destroy a lost shell. Not functional yet.",
   "tooltip.spareganger.spirit_key": "Will let you take control of another player's clone. Not functional yet.",
   "tooltip.spareganger.dna_sample.owner": "Owner: %s",
-  "message.spareganger.dna_sampled": "DNA sample taken"
+  "message.spareganger.dna_sampled": "DNA sample taken",
+  "message.spareganger.pod_empty": "Pod empty",
+  "message.spareganger.pod_occupied": "Shell of %s (%s items)",
+  "message.spareganger.pod_emptied": "Pod emptied",
+  "tooltip.spareganger.dna_sample.test": "Creative test: right-click a pod"
 }

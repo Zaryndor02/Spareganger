@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "top": "spareganger:block/incubator_top",
-    "side": "spareganger:block/incubator_side",
-    "bottom": "spareganger:block/machine_bottom"
-  }
-}
