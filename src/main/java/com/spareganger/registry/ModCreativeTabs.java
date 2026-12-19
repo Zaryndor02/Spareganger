@@ -21,11 +21,16 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RAW_DOPPELGANGER.get());
                         output.accept(ModItems.DOPPELGANGER_INGOT.get());
                         output.accept(ModItems.DOPPELGANGER_BLOCK.get());
+                        output.accept(ModItems.BIOLOGICAL_GEL_BUCKET.get());
                         // Composants
                         output.accept(ModItems.UNKNOWN_CIRCUIT.get());
                         output.accept(ModItems.NEURAL_CIRCUIT.get());
                         output.accept(ModItems.ENERGY_CRYSTAL.get());
                         output.accept(ModItems.SPARE_CORE.get());
+                        // Extraction de Cores
+                        output.accept(ModItems.EXTRACTION_MODULE.get());
+                        output.accept(ModItems.CORE_EXTRACTOR.get());
+                        ModItems.CORES.values().forEach(core -> output.accept(core.get()));
                         // Machines
                         output.accept(ModItems.INCUBATOR.get());
                         output.accept(ModItems.CLONE_STORAGE.get());

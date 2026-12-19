@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    },
+    "M": {
+      "item": "spareganger:extraction_module"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "D",
+    "M",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:core_extractor"
+  }
+}

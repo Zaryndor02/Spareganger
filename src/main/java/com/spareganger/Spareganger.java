@@ -3,6 +3,8 @@ package com.spareganger;
 import com.mojang.logging.LogUtils;
 import com.spareganger.registry.ModBlocks;
 import com.spareganger.registry.ModCreativeTabs;
+import com.spareganger.registry.ModFluidTypes;
+import com.spareganger.registry.ModFluids;
 import com.spareganger.registry.ModItems;
 import com.spareganger.worldgen.ModFeatures;
 import net.neoforged.bus.api.IEventBus;
@@ -17,6 +19,8 @@ public class Spareganger {
     public Spareganger(IEventBus modEventBus) {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModFluidTypes.FLUID_TYPES.register(modEventBus);
+        ModFluids.FLUIDS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModFeatures.FEATURES.register(modEventBus);
 

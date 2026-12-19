@@ -15,6 +15,10 @@ public final class ModFeatures {
             FEATURES.register("diamond_companion",
                     () -> new DiamondCompanionFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, GelLakeFeature> GEL_LAKE =
+            FEATURES.register("gel_lake",
+                    () -> new GelLakeFeature(NoneFeatureConfiguration.CODEC));
+
     private ModFeatures() {
     }
 }

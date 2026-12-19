@@ -5,6 +5,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -45,6 +46,15 @@ public final class ModBlocks {
                     .strength(5.0F, 6.0F)
                     .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops());
+
+    // --- Liquide ---
+
+    public static final DeferredBlock<LiquidBlock> BIOLOGICAL_GEL =
+            BLOCKS.registerBlock("biological_gel",
+                    properties -> new LiquidBlock(ModFluids.BIOLOGICAL_GEL_SOURCE.get(), properties),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                            .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                            .lightLevel(state -> 4));
 
     private static BlockBehaviour.Properties machine() {
         return BlockBehaviour.Properties.of()
