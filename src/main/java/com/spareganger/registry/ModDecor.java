@@ -4,7 +4,7 @@ import com.spareganger.block.FacingDecorBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.GlassBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -42,11 +42,11 @@ public final class ModDecor {
             register("lab_pipe", RotatedPillarBlock::new, metal());
 
     // --- Verre et cuves ---
-    public static final DeferredBlock<GlassBlock> REINFORCED_GLASS = register("reinforced_glass", GlassBlock::new,
+    public static final DeferredBlock<TransparentBlock> REINFORCED_GLASS = register("reinforced_glass", TransparentBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1.0F, 6.0F));
     public static final DeferredBlock<IronBarsBlock> REINFORCED_GLASS_PANE = register("reinforced_glass_pane",
             IronBarsBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE).strength(1.0F, 6.0F));
-    public static final DeferredBlock<GlassBlock> GEL_TANK = register("gel_tank", GlassBlock::new,
+    public static final DeferredBlock<TransparentBlock> GEL_TANK = register("gel_tank", TransparentBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1.0F, 6.0F).lightLevel(state -> 5));
 
     // --- Lumières ---
