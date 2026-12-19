@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
-import org.joml.Matrix4f;
 
 import java.util.Map;
 import java.util.Objects;
@@ -28,11 +27,8 @@ import java.util.WeakHashMap;
 public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
-    /** Hauteur (en blocs) parcourue par la ligne de scan : taille du clone dans la cabine. */
-    private static final float SCAN_RANGE = 1.8F * SCALE;
 
     private static final ResourceLocation GEL_SPRITE = ResourceLocation.fromNamespaceAndPath("spareganger", "block/biological_gel_still");
-    private static final ResourceLocation WHITE_SPRITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
 
     private record Display(Object source, boolean building, DisplayPlayer player) {
     }
@@ -48,7 +44,14 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         ShellData shell = pod.getShell();
         boolean building = shell == null && pod.isIncubating();
         ClientLevel level = Minecraft.getInstance().level;
-        if ((shell == null && !building) || level == null) {
+        if (level == null) {
+            return;
+        }
+        boolean gel = shell == null && pod.hasGel();
+        if (gel) {
+            renderTank(pod.getBlockState().getValue(PodBlock.FACING), poseStack, buffer);
+        }
+        if (shell == null && !building) {
             displays.remove(pod);
             return;
         }
@@ -66,7 +69,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         }
         DisplayPlayer player = display.player();
         float progress = building ? (float) pod.getProgress() / PodBlockEntity.INCUBATION_TICKS : -1.0F;
-        player.buildProgress = progress;
+        player.buildProgress = -1.0F;
         player.hologram = building;
 
         Direction facing = pod.getBlockState().getValue(PodBlock.FACING);
@@ -77,43 +80,32 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         poseStack.translate(0.5, FLOOR_HEIGHT, 0.5);
         poseStack.scale(SCALE, SCALE, SCALE);
         dispatcher.setRenderShadow(false);
+        // Le clone devient peu à peu opaque et perd sa teinte d'hologramme.
         MultiBufferSource entityBuffer = building
-                ? new HologramBuffer(buffer, 0.55F, 1.0F, 0.9F, 0.35F + 0.4F * progress)
+                ? new HologramBuffer(buffer, 0.55F + 0.45F * progress, 1.0F, 0.9F + 0.1F * progress,
+                0.06F + 0.94F * progress)
                 : buffer;
         dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack, entityBuffer,
                 building ? 0xF000F0 : packedLight);
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
-
-        if (building) {
-            renderTank(facing, progress, poseStack, buffer);
-        }
     }
 
-    /** Cuve de gel qui se remplit, et ligne de scan lumineuse qui monte avec l'avancement. */
-    private static void renderTank(Direction facing, float progress, PoseStack poseStack, MultiBufferSource buffer) {
-        var atlas = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
-        TextureAtlasSprite gel = atlas.apply(GEL_SPRITE);
-        TextureAtlasSprite white = atlas.apply(WHITE_SPRITE);
+    /** Gel biologique qui remplit toute la cabine dès que le seau est versé. */
+    private static void renderTank(Direction facing, PoseStack poseStack, MultiBufferSource buffer) {
+        TextureAtlasSprite gel = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(GEL_SPRITE);
         VertexConsumer vc = buffer.getBuffer(RenderType.translucent());
-        int light = 0xF000F0;
 
         poseStack.pushPose();
         float blockYaw = (facing.toYRot() + 180.0F) % 360.0F; // même rotation que le modèle du bloc
         poseStack.translate(0.5, 0.0, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(-blockYaw));
         poseStack.translate(-0.5, 0.0, -0.5);
-        Matrix4f m = poseStack.last().pose();
         PoseStack.Pose pose = poseStack.last();
 
-        float x0 = 2 / 16F, x1 = 14 / 16F, z0 = 1.6F / 16F, z1 = 13.9F / 16F;
-        // Le gel monte pendant les 40 premiers % puis reste au niveau du torse.
-        float level = FLOOR_HEIGHT + Math.min(1.0F, progress / 0.4F) * 1.05F;
-        box(vc, pose, x0, FLOOR_HEIGHT, z0, x1, level, z1, gel, 0.35F, 1.0F, 0.45F, 0.55F, light);
-
-        float scan = FLOOR_HEIGHT + progress * SCAN_RANGE;
-        float e = 0.012F;
-        box(vc, pose, x0, scan - e, z0, x1, scan + e, z1, white, 0.3F, 1.0F, 0.95F, 0.7F, light);
+        float top = 1.0F + 13.8F / 16F; // juste sous le plafond de la moitié haute
+        box(vc, pose, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F, gel,
+                0.35F, 1.0F, 0.45F, 0.5F, 0xF000F0);
         poseStack.popPose();
     }
 
