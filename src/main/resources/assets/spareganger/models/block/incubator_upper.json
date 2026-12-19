@@ -1,6 +1,6 @@
 {
   "parent": "spareganger:block/pod_upper",
-  "render_type": "minecraft:translucent",
+  "render_type": "minecraft:cutout",
   "textures": {
     "metal": "spareganger:block/incubator_metal",
     "glass": "spareganger:block/pod_glass",

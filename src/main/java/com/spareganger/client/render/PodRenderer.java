@@ -13,10 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 
 import java.util.Map;
@@ -28,7 +25,6 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
 
-    private static final ResourceLocation GEL_SPRITE = ResourceLocation.fromNamespaceAndPath("spareganger", "block/biological_gel_still");
 
     private record Display(Object source, boolean building, DisplayPlayer player) {
     }
@@ -47,10 +43,8 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         if (level == null) {
             return;
         }
-        boolean gel = shell == null && pod.hasGel();
-        if (gel) {
-            renderTank(pod.getBlockState().getValue(PodBlock.FACING), poseStack, buffer);
-        }
+        renderGlassAndGel(pod.getBlockState().getValue(PodBlock.FACING), shell == null && pod.hasGel(),
+                poseStack, buffer);
         if (shell == null && !building) {
             displays.remove(pod);
             return;
@@ -91,11 +85,12 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         poseStack.popPose();
     }
 
-    /** Gel biologique qui remplit toute la cabine dès que le seau est versé. */
-    private static void renderTank(Direction facing, PoseStack poseStack, MultiBufferSource buffer) {
-        TextureAtlasSprite gel = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(GEL_SPRITE);
-        VertexConsumer vc = buffer.getBuffer(RenderType.translucent());
-
+    /**
+     * Vitre de la cabine, et gel biologique qui la remplit entièrement (si présent).
+     * Dessinés en couleur unie sans écriture de profondeur : ils se mélangent au clone quel que soit l'ordre de rendu.
+     */
+    private static void renderGlassAndGel(Direction facing, boolean gel, PoseStack poseStack, MultiBufferSource buffer) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
         poseStack.pushPose();
         float blockYaw = (facing.toYRot() + 180.0F) % 360.0F; // même rotation que le modèle du bloc
         poseStack.translate(0.5, 0.0, 0.5);
@@ -104,39 +99,35 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         PoseStack.Pose pose = poseStack.last();
 
         float top = 1.0F + 13.8F / 16F; // juste sous le plafond de la moitié haute
-        box(vc, pose, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F, gel,
-                0.35F, 1.0F, 0.45F, 0.5F, 0xF000F0);
+        // Vitre : un plan fin à l'avant, visible des deux côtés.
+        float gz = 1.0F / 16F;
+        quad(vc, pose, 0.6F, 0.9F, 1.0F, 0.12F, 2 / 16F, FLOOR_HEIGHT, gz, 14 / 16F, FLOOR_HEIGHT, gz,
+                14 / 16F, top, gz, 2 / 16F, top, gz);
+        quad(vc, pose, 0.6F, 0.9F, 1.0F, 0.12F, 2 / 16F, top, gz, 14 / 16F, top, gz,
+                14 / 16F, FLOOR_HEIGHT, gz, 2 / 16F, FLOOR_HEIGHT, gz);
+        if (gel) {
+            box(vc, pose, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F, 0.2F, 1.0F, 0.4F, 0.45F);
+        }
         poseStack.popPose();
     }
 
     private static void box(VertexConsumer vc, PoseStack.Pose pose, float x0, float y0, float z0,
-                            float x1, float y1, float z1, TextureAtlasSprite sprite,
-                            float r, float g, float b, float a, int light) {
-        // haut
-        quad(vc, pose, sprite, r, g, b, a, light, 0, 1, 0, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
-        // bas
-        quad(vc, pose, sprite, r, g, b, a, light, 0, -1, 0, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1);
-        // côtés
-        quad(vc, pose, sprite, r, g, b, a, light, 0, 0, -1, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0);
-        quad(vc, pose, sprite, r, g, b, a, light, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
-        quad(vc, pose, sprite, r, g, b, a, light, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
-        quad(vc, pose, sprite, r, g, b, a, light, 1, 0, 0, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1);
+                            float x1, float y1, float z1, float r, float g, float b, float a) {
+        quad(vc, pose, r, g, b, a, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0); // haut
+        quad(vc, pose, r, g, b, a, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1); // bas
+        quad(vc, pose, r, g, b, a, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0); // avant
+        quad(vc, pose, r, g, b, a, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1); // arrière
+        quad(vc, pose, r, g, b, a, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0); // gauche
+        quad(vc, pose, r, g, b, a, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1); // droite
     }
 
-    private static void quad(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sprite,
-                             float r, float g, float b, float a, int light, float nx, float ny, float nz,
+    private static void quad(VertexConsumer vc, PoseStack.Pose pose, float r, float g, float b, float a,
                              float ax, float ay, float az, float bx, float by, float bz,
                              float cx, float cy, float cz, float dx, float dy, float dz) {
-        float u0 = sprite.getU0(), u1 = sprite.getU1(), v0 = sprite.getV0(), v1 = sprite.getV1();
-        vertex(vc, pose, ax, ay, az, u0, v1, r, g, b, a, light, nx, ny, nz);
-        vertex(vc, pose, bx, by, bz, u0, v0, r, g, b, a, light, nx, ny, nz);
-        vertex(vc, pose, cx, cy, cz, u1, v0, r, g, b, a, light, nx, ny, nz);
-        vertex(vc, pose, dx, dy, dz, u1, v1, r, g, b, a, light, nx, ny, nz);
-    }
-
-    private static void vertex(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v,
-                               float r, float g, float b, float a, int light, float nx, float ny, float nz) {
-        vc.addVertex(pose, x, y, z).setColor(r, g, b, a).setUv(u, v).setLight(light).setNormal(pose, nx, ny, nz);
+        vc.addVertex(pose, ax, ay, az).setColor(r, g, b, a);
+        vc.addVertex(pose, bx, by, bz).setColor(r, g, b, a);
+        vc.addVertex(pose, cx, cy, cz).setColor(r, g, b, a);
+        vc.addVertex(pose, dx, dy, dz).setColor(r, g, b, a);
     }
 
     /** La cabine fait 2 blocs de haut : le clone dépasse du bloc de la moitié basse. */
