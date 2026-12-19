@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "spareganger:block/lab_floor",
+    "top": "spareganger:block/lab_floor",
+    "side": "spareganger:block/lab_floor"
+  }
+}

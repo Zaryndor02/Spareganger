@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "spareganger:block/lab_pipe"
+    },
+    "axis=z": {
+      "model": "spareganger:block/lab_pipe",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "spareganger:block/lab_pipe",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

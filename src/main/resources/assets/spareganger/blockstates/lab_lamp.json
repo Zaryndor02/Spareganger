@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "spareganger:block/lab_lamp"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "GNG",
+    "NGN",
+    "GNG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "spareganger:reinforced_glass"
+  }
+}

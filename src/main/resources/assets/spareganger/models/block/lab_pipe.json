@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "spareganger:block/lab_pipe_end",
+    "side": "spareganger:block/lab_pipe_side"
+  }
+}

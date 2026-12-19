@@ -5,6 +5,23 @@
     "spareganger:chamber",
     "spareganger:spare_generator",
     "spareganger:deepslate_doppelganger_ore",
-    "spareganger:doppelganger_block"
+    "spareganger:doppelganger_block",
+    "spareganger:lab_floor",
+    "spareganger:hull_panel",
+    "spareganger:dark_hull_panel",
+    "spareganger:hull_vent",
+    "spareganger:hazard_stripes",
+    "spareganger:light_panel",
+    "spareganger:lab_lamp",
+    "spareganger:reinforced_glass",
+    "spareganger:gel_tank",
+    "spareganger:lab_floor_stairs",
+    "spareganger:hull_panel_stairs",
+    "spareganger:lab_floor_slab",
+    "spareganger:hull_panel_slab",
+    "spareganger:lab_pipe",
+    "spareganger:reinforced_glass_pane",
+    "spareganger:lab_console",
+    "spareganger:lab_terminal"
   ]
 }

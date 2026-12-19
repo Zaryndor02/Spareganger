@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "U": {
+      "item": "spareganger:unknown_circuit"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    }
+  },
+  "pattern": [
+    "URU",
+    " N ",
+    "URU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:genetic_sampler"
+  }
+}

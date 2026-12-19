@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    },
+    "H": {
+      "item": "spareganger:hull_panel"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "RNR",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:lab_terminal"
+  }
+}

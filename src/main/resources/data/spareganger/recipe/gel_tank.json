@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "spareganger:reinforced_glass"
+    },
+    "K": {
+      "item": "spareganger:biological_gel_bucket"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "GKG",
+    "IGI"
+  ],
+  "result": {
+    "count": 2,
+    "id": "spareganger:gel_tank"
+  }
+}

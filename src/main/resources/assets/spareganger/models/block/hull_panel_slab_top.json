@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "spareganger:block/hull_panel",
+    "top": "spareganger:block/hull_panel",
+    "side": "spareganger:block/hull_panel"
+  }
+}

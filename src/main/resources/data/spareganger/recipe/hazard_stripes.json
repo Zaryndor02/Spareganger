@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": {
+      "item": "spareganger:hull_panel"
+    },
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PYP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "spareganger:hazard_stripes"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "spareganger:block/dark_hull_panel"
+    }
+  }
+}

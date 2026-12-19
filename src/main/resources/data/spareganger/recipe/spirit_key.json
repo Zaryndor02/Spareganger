@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "D": {
+      "item": "spareganger:doppelganger_ingot"
+    },
+    "C": {
+      "item": "spareganger:spare_core"
+    }
+  },
+  "pattern": [
+    "EDE",
+    " C ",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:spirit_key"
+  }
+}

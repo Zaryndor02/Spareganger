@@ -31,6 +31,12 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.EXTRACTION_MODULE.get());
                         output.accept(ModItems.CORE_EXTRACTOR.get());
                         ModItems.CORES.values().forEach(core -> output.accept(core.get()));
+                        // Outils de conception
+                        output.accept(ModItems.GENETIC_SAMPLER.get());
+                        output.accept(ModItems.SHELL_REMOTE.get());
+                        output.accept(ModItems.SPIRIT_KEY.get());
+                        // Décoration de laboratoire
+                        ModDecor.ITEMS.forEach(item -> output.accept(item.get()));
                         // Machines
                         output.accept(ModItems.INCUBATOR.get());
                         output.accept(ModItems.CLONE_STORAGE.get());

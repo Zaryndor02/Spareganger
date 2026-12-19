@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "spareganger:block/hazard_stripes"
+    }
+  }
+}

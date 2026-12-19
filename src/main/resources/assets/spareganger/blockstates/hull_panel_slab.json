@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "spareganger:block/hull_panel_slab"
+    },
+    "type=top": {
+      "model": "spareganger:block/hull_panel_slab_top"
+    },
+    "type=double": {
+      "model": "spareganger:block/hull_panel"
+    }
+  }
+}

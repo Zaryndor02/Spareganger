@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "spareganger:block/lab_console_top",
+    "front": "spareganger:block/lab_console_front",
+    "side": "spareganger:block/lab_console_side"
+  }
+}

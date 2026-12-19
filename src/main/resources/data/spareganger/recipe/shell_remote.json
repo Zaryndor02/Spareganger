@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "spareganger:neural_circuit"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "INI",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spareganger:shell_remote"
+  }
+}

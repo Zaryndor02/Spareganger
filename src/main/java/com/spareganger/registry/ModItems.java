@@ -2,6 +2,9 @@ package com.spareganger.registry;
 
 import com.spareganger.Spareganger;
 import com.spareganger.item.CoreExtractorItem;
+import com.spareganger.item.DescribedItem;
+import com.spareganger.item.DnaSampleItem;
+import com.spareganger.item.GeneticSamplerItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -73,6 +76,28 @@ public final class ModItems {
             CORES.put(profession, ITEMS.registerSimpleItem("core_" + profession, new Item.Properties().stacksTo(16)));
         }
     }
+
+    // --- Outils de conception ---
+
+    /** Clic droit : prélève un échantillon de l'ADN de l'utilisateur. 3 usages. */
+    public static final DeferredItem<GeneticSamplerItem> GENETIC_SAMPLER =
+            ITEMS.registerItem("genetic_sampler", GeneticSamplerItem::new, GeneticSamplerItem.defaultProperties());
+
+    /** ADN d'un joueur, consommé à chaque clonage. Non empilable ; n'existe qu'avec un propriétaire. */
+    public static final DeferredItem<DnaSampleItem> DNA_SAMPLE =
+            ITEMS.registerItem("dna_sample", DnaSampleItem::new, new Item.Properties().stacksTo(1));
+
+    /** Détruira une coquille perdue (comportement aux étapes 3 à 5). */
+    public static final DeferredItem<DescribedItem> SHELL_REMOTE =
+            ITEMS.registerItem("shell_remote",
+                    properties -> new DescribedItem(properties, "shell_remote"),
+                    new Item.Properties().stacksTo(1));
+
+    /** Permettra de prendre le contrôle d'un clone d'un autre joueur (comportement aux étapes 3 à 5). */
+    public static final DeferredItem<DescribedItem> SPIRIT_KEY =
+            ITEMS.registerItem("spirit_key",
+                    properties -> new DescribedItem(properties, "spirit_key"),
+                    new Item.Properties().stacksTo(1));
 
     // --- Objets de blocs ---
 
