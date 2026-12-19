@@ -61,5 +61,9 @@
   "message.spareganger.pod_emptied": "Cabine vidée",
   "tooltip.spareganger.dna_sample.test": "Test créatif : clic droit sur une cabine",
   "message.spareganger.generator_status": "Générateur : %s / %s FE - %s cristaux en attente",
-  "message.spareganger.pod_energy": "Énergie : %s FE"
+  "message.spareganger.pod_energy": "Énergie : %s FE",
+  "message.spareganger.yes": "oui",
+  "message.spareganger.no": "non",
+  "message.spareganger.incubator_status": "Incubateur - ADN : %s | Gel : %s | Avancement : %s %%",
+  "message.spareganger.incubator_busy": "L'incubateur est déjà occupé"
 }

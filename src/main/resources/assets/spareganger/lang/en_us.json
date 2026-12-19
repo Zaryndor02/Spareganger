@@ -61,5 +61,9 @@
   "message.spareganger.pod_emptied": "Pod emptied",
   "tooltip.spareganger.dna_sample.test": "Creative test: right-click a pod",
   "message.spareganger.generator_status": "Generator: %s / %s FE - %s crystals queued",
-  "message.spareganger.pod_energy": "Energy: %s FE"
+  "message.spareganger.pod_energy": "Energy: %s FE",
+  "message.spareganger.yes": "yes",
+  "message.spareganger.no": "no",
+  "message.spareganger.incubator_status": "Incubator - DNA: %s | Gel: %s | Progress: %s%%",
+  "message.spareganger.incubator_busy": "The incubator is already busy"
 }

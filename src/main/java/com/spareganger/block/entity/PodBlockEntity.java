@@ -3,8 +3,12 @@ package com.spareganger.block.entity;
 import com.spareganger.Spareganger;
 import com.spareganger.energy.FeStorage;
 import com.spareganger.registry.ModBlockEntities;
+import com.spareganger.registry.ModBlocks;
 import com.spareganger.shell.ShellData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -29,12 +33,102 @@ public class PodBlockEntity extends BlockEntity {
     @Nullable
     private ShellData shell;
 
+    // --- Incubation (Incubateur uniquement) ---
+    public static final int INCUBATION_TICKS = 1200;
+    /** 48 000 FE pour un clone : 40 FE x 1200 ticks. */
+    public static final int FE_PER_TICK = 40;
+    @Nullable
+    private ResolvableProfile dna;
+    private boolean gel;
+    private int progress;
+
     public PodBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POD.get(), pos, state);
     }
 
     public FeStorage getEnergy() {
         return energy;
+    }
+
+    @Nullable
+    public ResolvableProfile getDna() {
+        return dna;
+    }
+
+    public boolean hasGel() {
+        return gel;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    /** Vrai tant qu'un clone est en train de se former (ADN + gel présents). */
+    public boolean isIncubating() {
+        return shell == null && dna != null && gel;
+    }
+
+    public void setDna(@Nullable ResolvableProfile dna) {
+        this.dna = dna;
+        sync();
+    }
+
+    public void setGel(boolean gel) {
+        this.gel = gel;
+        sync();
+    }
+
+    private void sync() {
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
+        }
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, PodBlockEntity pod) {
+        if (!state.is(ModBlocks.INCUBATOR.get())) {
+            return;
+        }
+        if (pod.shell != null) {
+            // Clone terminé mais resté dans l'incubateur : on réessaie de le ranger de temps en temps.
+            if (level.getGameTime() % 20 == 0) {
+                pod.tryStore();
+            }
+            return;
+        }
+        if (!pod.isIncubating() || pod.energy.getEnergyStored() < FE_PER_TICK) {
+            return; // en pause faute d'ingrédients ou d'énergie
+        }
+        pod.energy.drain(FE_PER_TICK);
+        pod.progress++;
+        if (pod.progress >= INCUBATION_TICKS) {
+            pod.shell = ShellData.blank(pod.dna);
+            pod.dna = null;
+            pod.gel = false;
+            pod.progress = 0;
+            pod.sync();
+            pod.tryStore();
+        } else if (pod.progress % 20 == 0) {
+            pod.sync();
+        } else {
+            pod.setChanged();
+        }
+    }
+
+    /** Déplace le clone fini vers un Stockage de clones voisin libre. */
+    private void tryStore() {
+        if (level == null || shell == null) {
+            return;
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockEntity(worldPosition.relative(side)) instanceof PodBlockEntity other
+                    && other.getBlockState().is(ModBlocks.CLONE_STORAGE.get())
+                    && other.getShell() == null) {
+                other.setShell(shell);
+                setShell(null);
+                return;
+            }
+        }
     }
 
     @Nullable
@@ -67,6 +161,9 @@ public class PodBlockEntity extends BlockEntity {
     /** Vide la cabine : tout tombe au sol et le clone disparaît. */
     public void clearShell() {
         dropContents();
+        dna = null;
+        gel = false;
+        progress = 0;
         setShell(null);
     }
 
@@ -77,6 +174,13 @@ public class PodBlockEntity extends BlockEntity {
         // et le client garderait alors l'ancien clone affiché.
         tag.putBoolean("occupied", shell != null);
         tag.putInt("energy", energy.getEnergyStored());
+        tag.putBoolean("gel", gel);
+        tag.putInt("progress", progress);
+        if (dna != null) {
+            ResolvableProfile.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), dna)
+                    .resultOrPartial(error -> Spareganger.LOGGER.error("Impossible d'enregistrer l'ADN : {}", error))
+                    .ifPresent(encoded -> tag.put("dna", encoded));
+        }
         if (shell != null) {
             ShellData.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), shell)
                     .resultOrPartial(error -> Spareganger.LOGGER.error("Impossible d'enregistrer la coquille : {}", error))
@@ -89,6 +193,14 @@ public class PodBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         shell = null;
         energy.setEnergy(tag.getInt("energy"));
+        gel = tag.getBoolean("gel");
+        progress = tag.getInt("progress");
+        dna = null;
+        if (tag.contains("dna")) {
+            ResolvableProfile.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("dna"))
+                    .resultOrPartial(error -> Spareganger.LOGGER.error("Impossible de lire l'ADN : {}", error))
+                    .ifPresent(parsed -> dna = parsed);
+        }
         if (tag.contains("shell")) {
             Tag encoded = tag.get("shell");
             ShellData.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), encoded)

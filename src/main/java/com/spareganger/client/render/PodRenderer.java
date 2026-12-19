@@ -21,7 +21,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
 
-    private record Display(ShellData source, DisplayPlayer player) {
+    private record Display(Object source, boolean building, DisplayPlayer player) {
     }
 
     private final Map<PodBlockEntity, Display> displays = new WeakHashMap<>();
@@ -33,17 +33,26 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     public void render(PodBlockEntity pod, float partialTick, PoseStack poseStack, MultiBufferSource buffer,
                        int packedLight, int packedOverlay) {
         ShellData shell = pod.getShell();
+        boolean building = shell == null && pod.isIncubating();
         ClientLevel level = Minecraft.getInstance().level;
-        if (shell == null || level == null) {
+        if ((shell == null && !building) || level == null) {
             displays.remove(pod);
             return;
         }
 
         Display display = displays.get(pod);
-        if (display == null || display.source() != shell) {
-            display = new Display(shell, createPlayer(shell, level));
+        Object source = building ? pod.getDna() : shell;
+        boolean reuse = display != null && display.building() == building
+                && (building ? java.util.Objects.equals(display.source(), source) : display.source() == source);
+        if (!reuse) {
+            DisplayPlayer created = building
+                    ? new DisplayPlayer(level, pod.getDna().gameProfile())
+                    : createPlayer(shell, level);
+            display = new Display(source, building, created);
             displays.put(pod, display);
         }
+        display.player().buildProgress = building
+                ? (float) pod.getProgress() / PodBlockEntity.INCUBATION_TICKS : -1.0F;
 
         Direction facing = pod.getBlockState().getValue(PodBlock.FACING);
         display.player().setFacing(facing.toYRot());

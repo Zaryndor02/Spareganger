@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "spareganger:energy_crystal"
+  },
+  "experience": 0.3,
+  "cookingtime": 200
+}

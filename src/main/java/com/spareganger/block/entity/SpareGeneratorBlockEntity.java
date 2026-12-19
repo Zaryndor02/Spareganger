@@ -18,9 +18,9 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 /** Brûle des cristaux d'énergie et pousse le courant vers les blocs voisins. */
 public class SpareGeneratorBlockEntity extends BlockEntity {
     public static final int CAPACITY = 40000;
-    public static final int FE_PER_TICK = 40;
-    /** Durée d'un cristal : 600 ticks x 40 FE = 24 000 FE. */
-    public static final int BURN_TICKS = 600;
+    public static final int FE_PER_TICK = 120;
+    /** Durée d'un cristal : 200 ticks x 120 FE = 24 000 FE. */
+    public static final int BURN_TICKS = 200;
     public static final int MAX_CRYSTALS = 64;
     private static final int PUSH_PER_TICK = 400;
 

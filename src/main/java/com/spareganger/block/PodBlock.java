@@ -2,6 +2,7 @@ package com.spareganger.block;
 
 import com.mojang.serialization.MapCodec;
 import com.spareganger.block.entity.PodBlockEntity;
+import com.spareganger.registry.ModBlocks;
 import com.spareganger.registry.ModDataComponents;
 import com.spareganger.registry.ModItems;
 import com.spareganger.shell.DnaOwner;
@@ -15,6 +16,8 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -136,24 +139,69 @@ public class PodBlock extends BaseEntityBlock {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER ? new PodBlockEntity(pos, state) : null;
     }
 
-    // --- Interactions (3a : seulement de quoi tester l'affichage) ---
+    // --- Interactions ---
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+            Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null
+                : createTickerHelper(type, com.spareganger.registry.ModBlockEntities.POD.get(), PodBlockEntity::serverTick);
+    }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        // Test temporaire (créatif) : un échantillon d'ADN place un clone vierge dans la cabine.
-        // Le vrai chemin de fabrication est l'Incubateur (étape 3c).
-        if (!stack.is(ModItems.DNA_SAMPLE.get()) || !player.isCreative()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        DnaOwner owner = stack.get(ModDataComponents.DNA_OWNER.get());
         PodBlockEntity pod = getPod(level, pos, state);
-        if (owner == null || pod == null || pod.getShell() != null) {
+        if (pod == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        boolean incubator = state.is(ModBlocks.INCUBATOR.get());
+
+        if (stack.is(ModItems.DNA_SAMPLE.get())) {
+            DnaOwner owner = stack.get(ModDataComponents.DNA_OWNER.get());
+            if (owner == null) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (incubator) {
+                if (pod.getShell() != null || pod.getDna() != null) {
+                    return busy(level, player);
+                }
+                if (!level.isClientSide) {
+                    pod.setDna(owner.profile());
+                    stack.consume(1, player);
+                    describe(player, pod);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            // Test temporaire (créatif) : place un clone vierge dans une cabine de stockage ou la chambre.
+            if (player.isCreative() && pod.getShell() == null) {
+                if (!level.isClientSide) {
+                    pod.setShell(ShellData.blank(owner.profile()));
+                    describe(player, pod);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (incubator && stack.is(ModItems.BIOLOGICAL_GEL_BUCKET.get())) {
+            if (pod.getShell() != null || pod.hasGel()) {
+                return busy(level, player);
+            }
+            if (!level.isClientSide) {
+                pod.setGel(true);
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+                describe(player, pod);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    private static ItemInteractionResult busy(Level level, Player player) {
         if (!level.isClientSide) {
-            pod.setShell(ShellData.blank(owner.profile()));
-            describe(player, pod);
+            player.displayClientMessage(Component.translatable("message.spareganger.incubator_busy"), true);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -166,7 +214,8 @@ public class PodBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            if (player.isCreative() && player.isShiftKeyDown() && pod.getShell() != null) {
+            boolean hasContent = pod.getShell() != null || pod.getDna() != null || pod.hasGel();
+            if (player.isCreative() && player.isShiftKeyDown() && hasContent) {
                 pod.clearShell();
                 player.displayClientMessage(Component.translatable("message.spareganger.pod_emptied"), true);
             } else {
@@ -184,7 +233,14 @@ public class PodBlock extends BaseEntityBlock {
 
     private static void describe(Player player, PodBlockEntity pod) {
         ShellData shell = pod.getShell();
-        Component message = shell == null
+        Component yes = Component.translatable("message.spareganger.yes");
+        Component no = Component.translatable("message.spareganger.no");
+        Component message = shell == null && (pod.getDna() != null || pod.hasGel())
+                ? Component.translatable("message.spareganger.incubator_status",
+                pod.getDna() != null ? pod.getDna().gameProfile().getName() : "-",
+                pod.hasGel() ? yes : no,
+                pod.getProgress() * 100 / PodBlockEntity.INCUBATION_TICKS)
+                : shell == null
                 ? Component.translatable("message.spareganger.pod_empty")
                 : Component.translatable("message.spareganger.pod_occupied",
                 shell.owner().gameProfile().getName(), shell.itemCount());

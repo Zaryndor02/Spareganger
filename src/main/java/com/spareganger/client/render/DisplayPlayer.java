@@ -27,6 +27,9 @@ public class DisplayPlayer extends RemotePlayer {
         return true;
     }
 
+    /** -1 = clone complet ; sinon avancement 0..1 de la formation, partie par partie. */
+    public float buildProgress = -1.0F;
+
     public void setFacing(float yaw) {
         setYRot(yaw);
         yRotO = yaw;
