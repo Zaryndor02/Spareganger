@@ -1,0 +1,12 @@
+{
+  "parent": "spareganger:block/pod_upper_gel",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "metal": "spareganger:block/incubator_metal",
+    "glass": "spareganger:block/pod_glass",
+    "floor": "spareganger:block/pod_floor",
+    "ceiling": "spareganger:block/pod_ceiling",
+    "particle": "spareganger:block/incubator_metal",
+    "gel": "spareganger:block/pod_gel"
+  }
+}

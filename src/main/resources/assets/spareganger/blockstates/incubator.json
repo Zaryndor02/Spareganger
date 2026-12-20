@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=north,half=lower": {
+    "facing=north,gel=false,half=lower": {
       "model": "spareganger:block/incubator_lower"
     },
-    "facing=north,half=upper": {
+    "facing=north,gel=true,half=lower": {
+      "model": "spareganger:block/incubator_lower_gel"
+    },
+    "facing=north,gel=false,half=upper": {
       "model": "spareganger:block/incubator_upper"
     },
-    "facing=east,half=lower": {
+    "facing=north,gel=true,half=upper": {
+      "model": "spareganger:block/incubator_upper_gel"
+    },
+    "facing=east,gel=false,half=lower": {
       "model": "spareganger:block/incubator_lower",
       "y": 90
     },
-    "facing=east,half=upper": {
+    "facing=east,gel=true,half=lower": {
+      "model": "spareganger:block/incubator_lower_gel",
+      "y": 90
+    },
+    "facing=east,gel=false,half=upper": {
       "model": "spareganger:block/incubator_upper",
       "y": 90
     },
-    "facing=south,half=lower": {
+    "facing=east,gel=true,half=upper": {
+      "model": "spareganger:block/incubator_upper_gel",
+      "y": 90
+    },
+    "facing=south,gel=false,half=lower": {
       "model": "spareganger:block/incubator_lower",
       "y": 180
     },
-    "facing=south,half=upper": {
+    "facing=south,gel=true,half=lower": {
+      "model": "spareganger:block/incubator_lower_gel",
+      "y": 180
+    },
+    "facing=south,gel=false,half=upper": {
       "model": "spareganger:block/incubator_upper",
       "y": 180
     },
-    "facing=west,half=lower": {
+    "facing=south,gel=true,half=upper": {
+      "model": "spareganger:block/incubator_upper_gel",
+      "y": 180
+    },
+    "facing=west,gel=false,half=lower": {
       "model": "spareganger:block/incubator_lower",
       "y": 270
     },
-    "facing=west,half=upper": {
+    "facing=west,gel=true,half=lower": {
+      "model": "spareganger:block/incubator_lower_gel",
+      "y": 270
+    },
+    "facing=west,gel=false,half=upper": {
       "model": "spareganger:block/incubator_upper",
+      "y": 270
+    },
+    "facing=west,gel=true,half=upper": {
+      "model": "spareganger:block/incubator_upper_gel",
       "y": 270
     }
   }

@@ -75,7 +75,22 @@ public class PodBlockEntity extends BlockEntity {
 
     public void setGel(boolean gel) {
         this.gel = gel;
+        applyGelState();
         sync();
+    }
+
+    /** Reflète la présence de gel dans l'état des deux moitiés (le modèle de bloc affiche alors la cuve remplie). */
+    private void applyGelState() {
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        for (BlockPos target : new BlockPos[]{worldPosition, worldPosition.above()}) {
+            BlockState current = level.getBlockState(target);
+            if (current.hasProperty(com.spareganger.block.PodBlock.GEL)
+                    && current.getValue(com.spareganger.block.PodBlock.GEL) != gel) {
+                level.setBlock(target, current.setValue(com.spareganger.block.PodBlock.GEL, gel), Block.UPDATE_ALL);
+            }
+        }
     }
 
     private void sync() {
@@ -105,6 +120,7 @@ public class PodBlockEntity extends BlockEntity {
             pod.shell = ShellData.blank(pod.dna);
             pod.dna = null;
             pod.gel = false;
+            pod.applyGelState();
             pod.progress = 0;
             pod.sync();
             if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
@@ -186,6 +202,7 @@ public class PodBlockEntity extends BlockEntity {
         dna = null;
         gel = false;
         progress = 0;
+        applyGelState();
         setShell(null);
     }
 

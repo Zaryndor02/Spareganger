@@ -23,14 +23,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
 
-/** Dessine le clone debout dans sa cabine, et sa formation (cuve de gel, hologramme, ligne de scan). */
+/** Dessine le clone debout dans sa cabine, et sa formation (hologramme et vitre ; le gel est dans le modèle du bloc). */
 public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
 
-
-    private static final ResourceLocation GEL_SPRITE =
-            ResourceLocation.fromNamespaceAndPath("spareganger", "block/biological_gel_still");
 
     private record Display(Object source, boolean building, DisplayPlayer player) {
     }
@@ -50,10 +47,9 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
             return;
         }
         Direction cabinFacing = pod.getBlockState().getValue(PodBlock.FACING);
-        boolean gel = shell == null && pod.hasGel();
         if (shell == null && !building) {
             displays.remove(pod);
-            renderGlassAndGel(cabinFacing, gel, poseStack, buffer);
+            renderGlassAndGel(cabinFacing, poseStack, buffer);
             return;
         }
 
@@ -90,15 +86,14 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
                 building ? 0xF000F0 : packedLight);
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
-        // Gel et vitre APRÈS le clone : le gel écrit la profondeur et masquerait le clone s'il passait avant.
-        renderGlassAndGel(cabinFacing, gel, poseStack, buffer);
+        renderGlassAndGel(cabinFacing, poseStack, buffer);
     }
 
     /**
-     * Vitre de la cabine, et gel biologique qui la remplit entièrement (si présent).
+     * Vitre de la cabine (le gel est dessiné par le modèle du bloc, état gel=true).
      * Dessinés en couleur unie sans écriture de profondeur : ils se mélangent au clone quel que soit l'ordre de rendu.
      */
-    private static void renderGlassAndGel(Direction facing, boolean gel, PoseStack poseStack, MultiBufferSource buffer) {
+    private static void renderGlassAndGel(Direction facing, PoseStack poseStack, MultiBufferSource buffer) {
         VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
         poseStack.pushPose();
         float blockYaw = (facing.toYRot() + 180.0F) % 360.0F; // même rotation que le modèle du bloc
@@ -114,39 +109,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
                 14 / 16F, top, gz, 2 / 16F, top, gz);
         quad(vc, pose, 0.6F, 0.9F, 1.0F, 0.12F, 2 / 16F, top, gz, 14 / 16F, top, gz,
                 14 / 16F, FLOOR_HEIGHT, gz, 2 / 16F, FLOOR_HEIGHT, gz);
-        if (gel) {
-            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                    .apply(GEL_SPRITE);
-            VertexConsumer gelBuffer = buffer.getBuffer(RenderType.translucent());
-            texturedBox(gelBuffer, pose, sprite, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F);
-        }
         poseStack.popPose();
-    }
-
-    private static void texturedBox(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sp,
-                                    float x0, float y0, float z0, float x1, float y1, float z1) {
-        tq(vc, pose, sp, 0, 1, 0, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
-        tq(vc, pose, sp, 0, -1, 0, x0, y0, z1, x0, y0, z0, x1, y0, z0, x1, y0, z1);
-        tq(vc, pose, sp, 0, 0, -1, x1, y0, z0, x0, y0, z0, x0, y1, z0, x1, y1, z0);
-        tq(vc, pose, sp, 0, 0, 1, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
-        tq(vc, pose, sp, -1, 0, 0, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
-        tq(vc, pose, sp, 1, 0, 0, x1, y0, z1, x1, y0, z0, x1, y1, z0, x1, y1, z1);
-    }
-
-    private static void tq(VertexConsumer vc, PoseStack.Pose pose, TextureAtlasSprite sp, float nx, float ny, float nz,
-                           float ax, float ay, float az, float bx, float by, float bz,
-                           float cx, float cy, float cz, float dx, float dy, float dz) {
-        float u0 = sp.getU0(), u1 = sp.getU1(), v0 = sp.getV0(), v1 = sp.getV1();
-        tv(vc, pose, ax, ay, az, u0, v1, nx, ny, nz);
-        tv(vc, pose, bx, by, bz, u0, v0, nx, ny, nz);
-        tv(vc, pose, cx, cy, cz, u1, v0, nx, ny, nz);
-        tv(vc, pose, dx, dy, dz, u1, v1, nx, ny, nz);
-    }
-
-    private static void tv(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v,
-                           float nx, float ny, float nz) {
-        vc.addVertex(pose, x, y, z).setColor(1.0F, 1.0F, 1.0F, 0.6F).setUv(u, v)
-                .setLight(0xF000F0).setNormal(pose, nx, ny, nz);
     }
 
     private static void box(VertexConsumer vc, PoseStack.Pose pose, float x0, float y0, float z0,
