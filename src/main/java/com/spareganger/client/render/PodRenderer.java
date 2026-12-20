@@ -50,10 +50,11 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         if (level == null) {
             return;
         }
-        renderGlassAndGel(pod.getBlockState().getValue(PodBlock.FACING), shell == null && pod.hasGel(),
-                poseStack, buffer);
+        Direction cabinFacing = pod.getBlockState().getValue(PodBlock.FACING);
+        boolean gel = shell == null && pod.hasGel();
         if (shell == null && !building) {
             displays.remove(pod);
+            renderGlassAndGel(cabinFacing, gel, poseStack, buffer);
             return;
         }
 
@@ -90,6 +91,8 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
                 building ? 0xF000F0 : packedLight);
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
+        // Gel et vitre APRÈS le clone : le gel écrit la profondeur et masquerait le clone s'il passait avant.
+        renderGlassAndGel(cabinFacing, gel, poseStack, buffer);
     }
 
     /**
@@ -115,7 +118,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         if (gel) {
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
                     .apply(GEL_SPRITE);
-            VertexConsumer gelBuffer = buffer.getBuffer(GelRenderType.GEL);
+            VertexConsumer gelBuffer = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
             texturedBox(gelBuffer, pose, sprite, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F);
         }
         poseStack.popPose();
