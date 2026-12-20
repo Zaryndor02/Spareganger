@@ -1,12 +1,22 @@
 {
-  "parent": "spareganger:block/pod_lower_gel",
-  "render_type": "minecraft:translucent",
+  "loader": "neoforge:composite",
+  "parent": "minecraft:block/block",
   "textures": {
-    "metal": "spareganger:block/incubator_metal",
-    "glass": "spareganger:block/pod_glass",
-    "floor": "spareganger:block/pod_floor",
-    "ceiling": "spareganger:block/pod_ceiling",
-    "particle": "spareganger:block/incubator_metal",
-    "gel": "spareganger:block/pod_gel"
-  }
+    "particle": "spareganger:block/incubator_metal"
+  },
+  "children": {
+    "walls": {
+      "parent": "spareganger:block/incubator_lower"
+    },
+    "gel": {
+      "parent": "spareganger:block/pod_lower_gelonly",
+      "textures": {
+        "gel": "spareganger:block/pod_gel"
+      }
+    }
+  },
+  "item_render_order": [
+    "walls",
+    "gel"
+  ]
 }

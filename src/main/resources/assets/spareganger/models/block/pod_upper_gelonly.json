@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        1.6
+      ],
+      "to": [
+        14,
+        13.8,
+        13.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gel"
+        },
+        "south": {
+          "texture": "#gel"
+        },
+        "east": {
+          "texture": "#gel"
+        },
+        "west": {
+          "texture": "#gel"
+        },
+        "up": {
+          "texture": "#gel"
+        },
+        "down": {
+          "texture": "#gel"
+        }
+      }
+    }
+  ]
+}
