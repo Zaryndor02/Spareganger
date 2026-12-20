@@ -1,5 +1,5 @@
 {
-  "parent": "spareganger:block/pod_upper",
+  "parent": "spareganger:block/pod_incubator_upper",
   "render_type": "minecraft:cutout",
   "textures": {
     "metal": "spareganger:block/incubator_metal",

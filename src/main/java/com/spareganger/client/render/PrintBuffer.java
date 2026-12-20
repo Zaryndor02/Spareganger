@@ -5,17 +5,22 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 
 /**
- * Effet d'impression 3D : tout ce qui dépasse la hauteur {@code maxY} n'est pas dessiné.
- * Les faces entièrement au-dessus sont supprimées, celles qui dépassent sont coupées net à la hauteur d'impression.
+ * Effet d'impression 3D : ne garde que ce qui est sous (ou au-dessus de) la hauteur d'impression, les faces
+ * qui la traversent étant vraiment découpées (UV interpolées) et non étirées.
  * Les hauteurs sont exprimées dans l'espace de la pile de rendu (même que celui des sommets reçus).
  */
 public final class PrintBuffer implements MultiBufferSource {
     private final MultiBufferSource delegate;
-    private final float maxY;
+    private final float limit;
+    private final boolean keepBelow;
+    /** Teinte d'hologramme (r, g, b, alpha) ou null pour garder les couleurs d'origine. */
+    private final float[] tint;
 
-    public PrintBuffer(MultiBufferSource delegate, float maxY) {
+    public PrintBuffer(MultiBufferSource delegate, float limit, boolean keepBelow, float[] tint) {
         this.delegate = delegate;
-        this.maxY = maxY;
+        this.limit = limit;
+        this.keepBelow = keepBelow;
+        this.tint = tint;
     }
 
     @Override
@@ -105,15 +110,74 @@ public final class PrintBuffer implements MultiBufferSource {
             }
         }
 
+        /** Coupe le quadrilatère au plan y = limit (avec interpolation des UV) puis l'envoie. */
         private void emit() {
-            float lowest = Math.min(Math.min(quad[0].y, quad[1].y), Math.min(quad[2].y, quad[3].y));
-            if (lowest > maxY) {
+            java.util.List<Vertex> poly = new java.util.ArrayList<>(5);
+            for (int i = 0; i < 4; i++) {
+                Vertex a = quad[i];
+                Vertex b = quad[(i + 1) % 4];
+                boolean aIn = inside(a);
+                boolean bIn = inside(b);
+                if (aIn) {
+                    poly.add(a);
+                }
+                if (aIn != bIn) {
+                    poly.add(cut(a, b));
+                }
+            }
+            if (poly.size() < 3) {
                 return;
             }
-            for (Vertex v : quad) {
-                out.addVertex(v.x, Math.min(v.y, maxY), v.z);
+            if (poly.size() == 3) {
+                poly.add(poly.get(2));
+            }
+            send(poly.get(0), poly.get(1), poly.get(2), poly.get(3));
+            if (poly.size() == 5) {
+                send(poly.get(0), poly.get(3), poly.get(4), poly.get(4));
+            }
+        }
+
+        private boolean inside(Vertex v) {
+            return keepBelow ? v.y <= limit : v.y >= limit;
+        }
+
+        private Vertex cut(Vertex a, Vertex b) {
+            float t = (limit - a.y) / (b.y - a.y);
+            Vertex v = new Vertex();
+            v.x = a.x + (b.x - a.x) * t;
+            v.y = limit;
+            v.z = a.z + (b.z - a.z) * t;
+            v.u = a.u + (b.u - a.u) * t;
+            v.v = a.v + (b.v - a.v) * t;
+            v.r = a.r;
+            v.g = a.g;
+            v.b = a.b;
+            v.a = a.a;
+            v.u1 = a.u1;
+            v.v1 = a.v1;
+            v.u2 = a.u2;
+            v.v2 = a.v2;
+            v.nx = a.nx;
+            v.ny = a.ny;
+            v.nz = a.nz;
+            v.color = a.color;
+            v.uv = a.uv;
+            v.uv1 = a.uv1;
+            v.uv2 = a.uv2;
+            v.normal = a.normal;
+            return v;
+        }
+
+        private void send(Vertex... vertices) {
+            for (Vertex v : vertices) {
+                out.addVertex(v.x, v.y, v.z);
                 if (v.color) {
-                    out.setColor(v.r, v.g, v.b, v.a);
+                    if (tint != null) {
+                        out.setColor((int) (v.r * tint[0]), (int) (v.g * tint[1]), (int) (v.b * tint[2]),
+                                (int) (255 * tint[3]));
+                    } else {
+                        out.setColor(v.r, v.g, v.b, v.a);
+                    }
                 }
                 if (v.uv) {
                     out.setUv(v.u, v.v);
@@ -122,7 +186,11 @@ public final class PrintBuffer implements MultiBufferSource {
                     out.setUv1(v.u1, v.v1);
                 }
                 if (v.uv2) {
-                    out.setUv2(v.u2, v.v2);
+                    if (tint != null) {
+                        out.setUv2(240, 240);
+                    } else {
+                        out.setUv2(v.u2, v.v2);
+                    }
                 }
                 if (v.normal) {
                     out.setNormal(v.nx, v.ny, v.nz);

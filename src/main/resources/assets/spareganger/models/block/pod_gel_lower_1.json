@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:translucent",
+  "render_type": "minecraft:cutout",
   "textures": {
     "gel": "spareganger:block/pod_gel",
     "particle": "spareganger:block/pod_gel"

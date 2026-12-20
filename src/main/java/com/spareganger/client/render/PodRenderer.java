@@ -69,7 +69,6 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         DisplayPlayer player = display.player();
         float progress = building ? (float) pod.getProgress() / PodBlockEntity.INCUBATION_TICKS : -1.0F;
         player.buildProgress = -1.0F;
-        player.hologram = false;
 
         Direction facing = pod.getBlockState().getValue(PodBlock.FACING);
         player.setFacing(facing.toYRot());
@@ -79,14 +78,20 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         poseStack.translate(0.5, FLOOR_HEIGHT, 0.5);
         poseStack.scale(SCALE, SCALE, SCALE);
         dispatcher.setRenderShadow(false);
-        // Impression 3D : le clone se construit couche par couche, des pieds vers la tête.
-        MultiBufferSource entityBuffer = buffer;
         if (building) {
+            // Impression 3D : partie déjà imprimée = peau réelle, opaque ; reste à imprimer = fantôme holographique.
             org.joml.Vector3f limit = poseStack.last().pose()
                     .transformPosition(0.0F, progress * CLONE_HEIGHT, 0.0F, new org.joml.Vector3f());
-            entityBuffer = new PrintBuffer(buffer, limit.y());
+            player.hologram = false;
+            dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack,
+                    new PrintBuffer(buffer, limit.y(), true, null), packedLight);
+            player.hologram = true;
+            dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack,
+                    new PrintBuffer(buffer, limit.y(), false, new float[]{0.45F, 1.0F, 0.95F, 0.28F}), 0xF000F0);
+            player.hologram = false;
+        } else {
+            dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack, buffer, packedLight);
         }
-        dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack, entityBuffer, packedLight);
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
         renderGlassAndGel(cabinFacing, poseStack, buffer);
