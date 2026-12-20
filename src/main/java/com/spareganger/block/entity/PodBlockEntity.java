@@ -79,16 +79,29 @@ public class PodBlockEntity extends BlockEntity {
         sync();
     }
 
-    /** Reflète la présence de gel dans l'état des deux moitiés (le modèle de bloc affiche alors la cuve remplie). */
+    /** Niveau du réservoir : plein dès le seau versé, puis il baisse au fil de l'impression. */
+    private int desiredGelLevel() {
+        if (!gel) {
+            return 0;
+        }
+        if (isIncubating()) {
+            return Math.max(1, (int) Math.ceil(14.0 * (1.0 - (double) progress / INCUBATION_TICKS)));
+        }
+        return 14;
+    }
+
+    /** Reflète le niveau de gel dans l'état des deux moitiés (le modèle de bloc affiche alors le réservoir). */
     private void applyGelState() {
         if (level == null || level.isClientSide) {
             return;
         }
+        int wanted = desiredGelLevel();
         for (BlockPos target : new BlockPos[]{worldPosition, worldPosition.above()}) {
             BlockState current = level.getBlockState(target);
-            if (current.hasProperty(com.spareganger.block.PodBlock.GEL)
-                    && current.getValue(com.spareganger.block.PodBlock.GEL) != gel) {
-                level.setBlock(target, current.setValue(com.spareganger.block.PodBlock.GEL, gel), Block.UPDATE_ALL);
+            if (current.hasProperty(com.spareganger.block.PodBlock.GEL_LEVEL)
+                    && current.getValue(com.spareganger.block.PodBlock.GEL_LEVEL) != wanted) {
+                level.setBlock(target, current.setValue(com.spareganger.block.PodBlock.GEL_LEVEL, wanted),
+                        Block.UPDATE_ALL);
             }
         }
     }
@@ -116,6 +129,7 @@ public class PodBlockEntity extends BlockEntity {
         }
         pod.energy.drain(FE_PER_TICK);
         pod.progress++;
+        pod.applyGelState();
         if (pod.progress >= INCUBATION_TICKS) {
             pod.shell = ShellData.blank(pod.dna);
             pod.dna = null;
@@ -135,22 +149,16 @@ public class PodBlockEntity extends BlockEntity {
         }
     }
 
-    /** Côté client : bulles de gel et étincelles dès que la cuve est remplie. */
+    /** Côté client : étincelles à la hauteur d'impression pendant la formation du clone. */
     public static void clientTick(Level level, BlockPos pos, BlockState state, PodBlockEntity pod) {
-        if (pod.shell != null || !pod.gel || !state.is(ModBlocks.INCUBATOR.get())) {
+        if (!pod.isIncubating() || !state.is(ModBlocks.INCUBATOR.get()) || level.getRandom().nextInt(3) != 0) {
             return;
         }
         var random = level.getRandom();
-        if (random.nextInt(3) == 0) {
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.BUBBLE_COLUMN_UP,
-                    pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.15 + random.nextDouble() * 1.4,
-                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0.0, 0.05, 0.0);
-        }
-        if (random.nextInt(6) == 0) {
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
-                    pos.getX() + 0.25 + random.nextDouble() * 0.5, pos.getY() + 0.2 + random.nextDouble() * 1.5,
-                    pos.getZ() + 0.25 + random.nextDouble() * 0.5, 0.0, 0.0, 0.0);
-        }
+        float f = (float) pod.progress / INCUBATION_TICKS;
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                pos.getX() + 0.35 + random.nextDouble() * 0.3, pos.getY() + 0.125 + f * 1.65,
+                pos.getZ() + 0.35 + random.nextDouble() * 0.3, 0.0, 0.0, 0.0);
     }
 
     /** Déplace le clone fini vers un Stockage de clones voisin libre. */

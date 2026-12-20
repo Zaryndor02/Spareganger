@@ -1,64 +1,1180 @@
 {
-  "variants": {
-    "facing=north,gel=false,half=lower": {
-      "model": "spareganger:block/incubator_lower"
+  "multipart": [
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_lower"
+      }
     },
-    "facing=north,gel=true,half=lower": {
-      "model": "spareganger:block/incubator_lower_gel"
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_1"
+      }
     },
-    "facing=north,gel=false,half=upper": {
-      "model": "spareganger:block/incubator_upper"
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_2"
+      }
     },
-    "facing=north,gel=true,half=upper": {
-      "model": "spareganger:block/incubator_upper_gel"
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_3"
+      }
     },
-    "facing=east,gel=false,half=lower": {
-      "model": "spareganger:block/incubator_lower",
-      "y": 90
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "4"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_4"
+      }
     },
-    "facing=east,gel=true,half=lower": {
-      "model": "spareganger:block/incubator_lower_gel",
-      "y": 90
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "5"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_5"
+      }
     },
-    "facing=east,gel=false,half=upper": {
-      "model": "spareganger:block/incubator_upper",
-      "y": 90
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "6"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_6"
+      }
     },
-    "facing=east,gel=true,half=upper": {
-      "model": "spareganger:block/incubator_upper_gel",
-      "y": 90
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "7|8|9|10|11|12|13|14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_7"
+      }
     },
-    "facing=south,gel=false,half=lower": {
-      "model": "spareganger:block/incubator_lower",
-      "y": 180
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_upper"
+      }
     },
-    "facing=south,gel=true,half=lower": {
-      "model": "spareganger:block/incubator_lower_gel",
-      "y": 180
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "8"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_1"
+      }
     },
-    "facing=south,gel=false,half=upper": {
-      "model": "spareganger:block/incubator_upper",
-      "y": 180
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "9"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_2"
+      }
     },
-    "facing=south,gel=true,half=upper": {
-      "model": "spareganger:block/incubator_upper_gel",
-      "y": 180
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "10"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_3"
+      }
     },
-    "facing=west,gel=false,half=lower": {
-      "model": "spareganger:block/incubator_lower",
-      "y": 270
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "11"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_4"
+      }
     },
-    "facing=west,gel=true,half=lower": {
-      "model": "spareganger:block/incubator_lower_gel",
-      "y": 270
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "12"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_5"
+      }
     },
-    "facing=west,gel=false,half=upper": {
-      "model": "spareganger:block/incubator_upper",
-      "y": 270
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "13"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_6"
+      }
     },
-    "facing=west,gel=true,half=upper": {
-      "model": "spareganger:block/incubator_upper_gel",
-      "y": 270
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_7"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "4"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "5"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "6"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "7|8|9|10|11|12|13|14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "8"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "9"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "10"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "11"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "12"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "13"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "4"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "5"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "6"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "7|8|9|10|11|12|13|14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "8"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "9"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "10"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "11"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "12"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "13"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "1"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "2"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "3"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "4"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "5"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "6"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "lower"
+          },
+          {
+            "gel_level": "7|8|9|10|11|12|13|14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_lower_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/incubator_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "8"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "9"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "10"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "11"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "12"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "13"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "half": "upper"
+          },
+          {
+            "gel_level": "14"
+          }
+        ]
+      },
+      "apply": {
+        "model": "spareganger:block/pod_gel_upper_7",
+        "y": 270
+      }
     }
-  }
+  ]
 }

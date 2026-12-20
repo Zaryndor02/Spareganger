@@ -1,0 +1,39 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "gel": "spareganger:block/pod_gel",
+    "particle": "spareganger:block/pod_gel"
+  },
+  "elements": [
+    {
+      "from": [
+        5.2,
+        3,
+        11.2
+      ],
+      "to": [
+        10.8,
+        4.857,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gel"
+        },
+        "south": {
+          "texture": "#gel"
+        },
+        "east": {
+          "texture": "#gel"
+        },
+        "west": {
+          "texture": "#gel"
+        },
+        "up": {
+          "texture": "#gel"
+        }
+      }
+    }
+  ]
+}

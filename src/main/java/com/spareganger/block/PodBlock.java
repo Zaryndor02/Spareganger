@@ -43,15 +43,16 @@ import org.jetbrains.annotations.Nullable;
 public class PodBlock extends BaseEntityBlock {
     public static final MapCodec<PodBlock> CODEC = simpleCodec(PodBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final net.minecraft.world.level.block.state.properties.BooleanProperty GEL =
-            net.minecraft.world.level.block.state.properties.BooleanProperty.create("gel");
+    /** Niveau du réservoir de gel : 0 (vide) à 14 (plein). */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty GEL_LEVEL =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("gel_level", 0, 14);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
     public PodBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(GEL, false)
+                .setValue(GEL_LEVEL, 0)
                 .setValue(HALF, DoubleBlockHalf.LOWER));
     }
 
@@ -62,7 +63,7 @@ public class PodBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, GEL, HALF);
+        builder.add(FACING, GEL_LEVEL, HALF);
     }
 
     @Override

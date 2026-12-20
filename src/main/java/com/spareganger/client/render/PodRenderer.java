@@ -27,6 +27,8 @@ import java.util.WeakHashMap;
 public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static final float FLOOR_HEIGHT = 2.0F / 16.0F;
     private static final float SCALE = 0.92F;
+    /** Hauteur du clone (en unités locales, avant mise à l'échelle) parcourue par l'impression. */
+    private static final float CLONE_HEIGHT = 1.9F;
 
 
     private record Display(Object source, boolean building, DisplayPlayer player) {
@@ -67,7 +69,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         DisplayPlayer player = display.player();
         float progress = building ? (float) pod.getProgress() / PodBlockEntity.INCUBATION_TICKS : -1.0F;
         player.buildProgress = -1.0F;
-        player.hologram = building;
+        player.hologram = false;
 
         Direction facing = pod.getBlockState().getValue(PodBlock.FACING);
         player.setFacing(facing.toYRot());
@@ -77,13 +79,14 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         poseStack.translate(0.5, FLOOR_HEIGHT, 0.5);
         poseStack.scale(SCALE, SCALE, SCALE);
         dispatcher.setRenderShadow(false);
-        // Le clone devient peu à peu opaque et perd sa teinte d'hologramme.
-        MultiBufferSource entityBuffer = building
-                ? new HologramBuffer(buffer, 0.55F + 0.45F * progress, 1.0F, 0.9F + 0.1F * progress,
-                0.06F + 0.94F * progress)
-                : buffer;
-        dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack, entityBuffer,
-                building ? 0xF000F0 : packedLight);
+        // Impression 3D : le clone se construit couche par couche, des pieds vers la tête.
+        MultiBufferSource entityBuffer = buffer;
+        if (building) {
+            org.joml.Vector3f limit = poseStack.last().pose()
+                    .transformPosition(0.0F, progress * CLONE_HEIGHT, 0.0F, new org.joml.Vector3f());
+            entityBuffer = new PrintBuffer(buffer, limit.y());
+        }
+        dispatcher.render(player, 0.0, 0.0, 0.0, 0.0F, partialTick, poseStack, entityBuffer, packedLight);
         dispatcher.setRenderShadow(true);
         poseStack.popPose();
         renderGlassAndGel(cabinFacing, poseStack, buffer);
