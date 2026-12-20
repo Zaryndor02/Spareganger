@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
@@ -118,7 +117,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
         if (gel) {
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
                     .apply(GEL_SPRITE);
-            VertexConsumer gelBuffer = buffer.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
+            VertexConsumer gelBuffer = buffer.getBuffer(RenderType.translucent());
             texturedBox(gelBuffer, pose, sprite, 2 / 16F, FLOOR_HEIGHT, 1.6F / 16F, 14 / 16F, top, 13.9F / 16F);
         }
         poseStack.popPose();
@@ -147,7 +146,7 @@ public class PodRenderer implements BlockEntityRenderer<PodBlockEntity> {
     private static void tv(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v,
                            float nx, float ny, float nz) {
         vc.addVertex(pose, x, y, z).setColor(1.0F, 1.0F, 1.0F, 0.6F).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(pose, nx, ny, nz);
+                .setLight(0xF000F0).setNormal(pose, nx, ny, nz);
     }
 
     private static void box(VertexConsumer vc, PoseStack.Pose pose, float x0, float y0, float z0,
